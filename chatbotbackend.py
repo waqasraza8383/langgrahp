@@ -10,7 +10,6 @@ from langgraph.graph.message import add_messages
 class ChatState(TypedDict):
     messages: Annotated[list[BaseMessage], add_messages]
 
-
 llm = ChatGroq(
     model="openai/gpt-oss-20b",
     temperature=0.2
@@ -29,6 +28,3 @@ graph.add_edge(START, 'chat_node')
 graph.add_edge('chat_node', END)
 
 chatbot = graph.compile(checkpointer=checkpointer)
-
-
-
